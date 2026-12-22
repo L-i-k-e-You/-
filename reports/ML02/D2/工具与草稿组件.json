@@ -1,0 +1,55 @@
+{
+  "drafter": {
+    "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "rfilename": ".gitattributes",
+        "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+        "size": 1519
+      },
+      {
+        "rfilename": "LICENSE",
+        "blobId": "1c378baa9a808a6b8bf85301a1d9ca2cc0565281",
+        "size": 11539
+      },
+      {
+        "rfilename": "README.md",
+        "blobId": "df4616bf5a65f2316776e03518f2a2f56b6b5b31",
+        "size": 3950
+      },
+      {
+        "rfilename": "config.json",
+        "blobId": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee",
+        "size": 2072
+      },
+      {
+        "rfilename": "model.safetensors",
+        "blobId": "ecb2c6bf88ccbec36487d363b7cf949c05a36ab4",
+        "size": 790326352,
+        "lfs": {
+          "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+          "size": 790326352,
+          "pointerSize": 134
+        }
+      }
+    ]
+  },
+  "tools": [
+    {
+      "repo": "FahadAlAlawi/Basalt-RTX40",
+      "revision": "b64b811f750f4ad9aba65f0fd48725cdb9dc789b",
+      "licenseURL": "https://github.com/FahadAlAlawi/Basalt-RTX40/blob/b64b811f750f4ad9aba65f0fd48725cdb9dc789b/LICENSE",
+      "sha256": "93e7240a1399b9cea1a65918ea14baea87d4f1fea60262afaaefca081a80df15",
+      "licenseHeading": "MIT License"
+    },
+    {
+      "repo": "unslothai/unsloth",
+      "revision": "2d37cab6f732e8c971e98616f64cfb6abe684e9c",
+      "licenseURL": "https://github.com/unslothai/unsloth/blob/2d37cab6f732e8c971e98616f64cfb6abe684e9c/LICENSE",
+      "sha256": "40e0b458a68b557560def38b106a1a0da1aac57685536dcb882f1c78c647e4d3",
+      "licenseHeading": "Apache License"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "victorique-lab",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "node preview.mjs",
+    "test": "verify.cmd"
+  },
+  "dependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "echarts": "^6.1.0",
+    "lucide-vue-next": "^0.468.0",
+    "pinia": "^3.0.4",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vue": "^3.5.48",
+    "vue-router": "^4.6.5",
+    "vue-tsc": "^3.4.4"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

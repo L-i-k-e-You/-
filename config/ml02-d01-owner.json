@@ -1,0 +1,12 @@
+{
+  "recordedOn": "2026-12-22",
+  "source": "本人在总控会话 01a29887-fac7-7d73-9330-9bf1df144248 明确确认，由总控转达",
+  "quote": "ML02 D0、D1我本人验收已完成，是否可以开启D2了？",
+  "scope": "D0、D1 无模型接口、隔离联调与 19 页接入",
+  "decision": "completed",
+  "integration": "ML02-D1.1",
+  "versionSHA256": "664b901cc2f9876a6a7ed216b5ecd3447574564a2abb9fc13859db718ef5ed05",
+  "archiveSHA256": "184b105f82589c10112120d59e58b8b227e00bb2e254da9cfabbd9b8aea4d270",
+  "auditSHA256": "8519398d20ed7c4750edc0733a3fdd2a1e8e43246178110536890232e8539750",
+  "limits": "未逐项签署 X 或 V 用例，不含 D2、ML02 整体、真实技术结论或执行许可。"
+}

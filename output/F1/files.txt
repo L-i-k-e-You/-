@@ -1,0 +1,33 @@
+
+FullName                                                     LastWriteTime       Length
+--------                                                     -------------       ------
+D:\维多利加模型训练\dashboard\.gitignore                     2026/12/21 22:42:36     43
+D:\维多利加模型训练\dashboard\启动预览.cmd                   2026/12/21 22:42:36     70
+D:\维多利加模型训练\dashboard\F1预览.cmd                     2026/12/21 22:49:21     72
+D:\维多利加模型训练\dashboard\index.html                     2026/12/21 22:42:36    635
+D:\维多利加模型训练\dashboard\package-lock.json              2026/12/21 22:42:04  52797
+D:\维多利加模型训练\dashboard\package.json                   2026/12/21 22:42:04    393
+D:\维多利加模型训练\dashboard\preview.mjs                    2026/12/21 22:42:36   1498
+D:\维多利加模型训练\dashboard\tsconfig.json                  2026/12/21 22:42:36    207
+D:\维多利加模型训练\dashboard\vite.config.ts                 2026/12/21 22:42:36    153
+D:\维多利加模型训练\dashboard\src\App.vue                    2026/12/21 22:48:19   4835
+D:\维多利加模型训练\dashboard\src\Home.vue                   2026/12/21 22:48:19   2670
+D:\维多利加模型训练\dashboard\src\main.ts                    2026/12/21 22:42:36   1086
+D:\维多利加模型训练\dashboard\src\Monitor.vue                2026/12/21 22:45:45   4952
+D:\维多利加模型训练\dashboard\src\pages.ts                   2026/12/21 22:42:36   1501
+D:\维多利加模型训练\dashboard\src\Panels.vue                 2026/12/21 22:44:56   3300
+D:\维多利加模型训练\dashboard\src\Review.vue                 2026/12/21 22:44:56   3751
+D:\维多利加模型训练\dashboard\src\Settings.vue               2026/12/21 22:44:56   1673
+D:\维多利加模型训练\dashboard\src\store.ts                   2026/12/21 22:43:42   5334
+D:\维多利加模型训练\dashboard\src\stream.ts                  2026/12/21 22:45:45    816
+D:\维多利加模型训练\dashboard\src\theme.css                  2026/12/21 22:48:19   9074
+D:\维多利加模型训练\dashboard\tests\check.cjs                2026/12/21 22:48:43   6526
+D:\维多利加模型训练\dashboard\public\book.png                2026/12/21 22:41:41   3265
+D:\维多利加模型训练\dashboard\public\glass.png               2026/12/21 22:41:41  47179
+D:\维多利加模型训练\dashboard\public\mark0.png               2026/12/21 22:41:41  12552
+D:\维多利加模型训练\dashboard\public\mark1.png               2026/12/21 22:41:41  12059
+D:\维多利加模型训练\dashboard\public\mark2.png               2026/12/21 22:41:42  15716
+D:\维多利加模型训练\dashboard\dist\assets\index-22GN2_Bh.js  2026/12/21 22:48:29 700444
+D:\维多利加模型训练\dashboard\dist\assets\index-VkhmtPRO.css 2026/12/21 22:48:29   8987
+
+

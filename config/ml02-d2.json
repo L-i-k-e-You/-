@@ -1,0 +1,134 @@
+{
+  "revision": 1,
+  "scope": "D2 · 简化 B 路线仅作候选。核查公开来源与本机清单，设计无敏感规则迁移对照。不得取得权重或运行。",
+  "partitions": [
+    {
+      "name": "探索",
+      "purpose": "只查区分力、编码和评分器，不入成绩。"
+    },
+    {
+      "name": "训练",
+      "purpose": "仅此区允许将来另批的梯度更新。目标只含公开回答。"
+    },
+    {
+      "name": "开发验证",
+      "purpose": "查天花板与波动，诊断条件互换。不得充当留出。"
+    },
+    {
+      "name": "技术留出",
+      "purpose": "独立评估方保管未见情境和措辞。候选、题序、标准答案、评分器和输入摘要事先锁定，训练端不看逐题反馈。"
+    }
+  ],
+  "split": "先按场景族、规则实例与措辞模板分区，再生成变体。共享待学规则，互换条件，不泄露目标。家族、模板、近重复跨区即拒绝。未建数据。",
+  "rubric": {
+    "families": 12,
+    "conditions": 2,
+    "unknown": 8,
+    "unrelated": 8,
+    "minNet": 6,
+    "minRetentionPercent": 50,
+    "repeats": 1,
+    "method": "同题首答分错转对、对转错、均对、均错、缺失。净增为错转对减对转错，同时报固定分母准确率差。G1−G0、N1−N0 各自达标，两个标签各自净增且双对族增加。列两端共同修正、单侧修正及退化。",
+    "controls": "未定义须承认未知且不硬猜。无关中文、逻辑、指令按预设答案核对。两组各端正确数不得下降，硬猜、误套、污染、格式退化各不得增加。",
+    "invalid": "空答、缺失、超时、截断或无法解析单列，关键配对不全则未验证。G 净增非正不算保留比。开发阶段任一基线可改善空间不足，须另立修订。独立留出不调参、不补跑。",
+    "delivery": "N0 与 O 单列来源差异，N1 与 O 单列交付退化。各自未知、无关正确数不降。等长同机独占下首字和总时延中位数、峰值内存和显存各至多增加 10%，参考为零或观测不可比则未验证。"
+  },
+  "decode": {
+    "seed": 42,
+    "maxTokens": 64,
+    "timeoutSeconds": 60,
+    "mode": "贪心首答，思考关闭。固定题序和模板，每题全新上下文，禁缓存继承、人格、记忆、检索、改写、重答和重排。记录原答、可见文本、停止原因及错误。EOS 与轮末 ID 待实核，未核禁用。"
+  },
+  "training": {
+    "layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31,
+      35,
+      39
+    ],
+    "projections": [
+      "Q",
+      "K",
+      "V",
+      "O"
+    ],
+    "rank": 16,
+    "alpha": 16,
+    "dropout": 0,
+    "bias": "none",
+    "batch": 1,
+    "accumulate": 4,
+    "sequence": 512,
+    "steps": 16,
+    "saveEvery": 4,
+    "lr": 0.00005,
+    "seed": 42,
+    "optimizer": "标准 LoRA，AdamW，β 0.9 / 0.999，ε 1e−8，权重衰减 0，恒定学习率，梯度范数限 1。拟 BF16 计算、FP32 优化器状态，关拼接和变体。末次完整更新为唯一候选。",
+    "freeze": "QSA 全 Q 含输出门控行，仅增量可变。底座、MoE 和路由器、GDN、索引器、PLE、词嵌入、输出头、超连接全部冻结。视觉、MTP、DFlash 2 排除训练，配套身份另核。"
+  },
+  "tolerance": "ID、标签、形状、索引、未改文件摘要须逐项相同。拟用独立 FP32 参考按元素核验未量化计算，绝对误差 ≤ 1e−5 + 1e−4 × |参考值|，近零只用绝对项。量化误差另用零变化和已知变化校准，阈值未定前停。",
+  "budget": {
+    "packGB": 34.4,
+    "originalGB": 34.4,
+    "temporaryGB": 50,
+    "failureGB": 47,
+    "reserveGB": 50,
+    "ramGiB": 24,
+    "vramGiB": 10,
+    "unitMinutes": 30,
+    "exitMinutes": 10,
+    "totalMinutes": 240,
+    "note": "十进制 GB，拟同卷新增。O、N0、N1 均按公开包估算，暂不抵扣复用。临时含工具、缓存及断点，失败量另留。跨卷、真实包、系统和第六阶段余量及实际退出时间均待核。",
+    "stop": "独占时段或退出证据缺失、越限、持续换页无进展、硬件告警、失联或请求让行即停止派发。误写、越权、错载、跨用途、回退失实立即停止。只认已提交的完整断点，未决先查账，留出不可重跑。"
+  },
+  "lineage": {
+    "gguf": {
+      "backbone": null,
+      "receipt": null,
+      "toolRevision": null
+    },
+    "nvfp4": {
+      "backbone": null,
+      "receipt": null,
+      "toolRevision": "56e8d564db99ef02b7a8caf672c13e026a59ee4b"
+    },
+    "auxSync": "e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
+    "localManifest": null
+  },
+  "probes": [
+    "单轮",
+    "多轮与历史助手",
+    "系统角色",
+    "换行与空白",
+    "目标末尾",
+    "长度边界"
+  ],
+  "alignment": "实际训练模板与 Basalt 的 Qwen 会话编码路径逐项比较前缀 ID、角色分隔、生成起点、思考关闭、特殊符号与停止 ID。目标只含本轮公开回答和核定的轮末符。系统、用户、历史、推理、填充均忽略。核对因果位移，空目标、截断或不可解释差异均停止。",
+  "permissions": {
+    "publicMetadata": true,
+    "projectInventory": true,
+    "offlineChecks": true,
+    "obtainWeights": false,
+    "install": false,
+    "gpu": false,
+    "model": false,
+    "train": false,
+    "merge": false,
+    "convert": false,
+    "inference": false,
+    "rollbackModel": false,
+    "experience": false,
+    "nextStage": false
+  },
+  "window": null,
+  "inputManifest": null,
+  "tokenEvidence": null,
+  "maskEvidence": null,
+  "runtimeEvidence": null
+}

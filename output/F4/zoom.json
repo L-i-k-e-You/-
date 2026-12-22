@@ -1,0 +1,47 @@
+{
+  "scale": 2,
+  "checks": [
+    {
+      "selector": ".mode h2",
+      "front": "rgb(242, 240, 231)",
+      "back": "rgb(32, 45, 37)",
+      "ratio": 12.57
+    },
+    {
+      "selector": ".mode p",
+      "front": "rgb(179, 196, 190)",
+      "back": "rgb(32, 45, 37)",
+      "ratio": 7.9
+    },
+    {
+      "selector": ".yes",
+      "front": "rgb(134, 213, 171)",
+      "back": "rgb(28, 62, 51)",
+      "ratio": 6.78
+    },
+    {
+      "selector": ".hero h2",
+      "front": "rgb(242, 240, 231)",
+      "back": "rgb(24, 46, 41)",
+      "ratio": 12.58
+    },
+    {
+      "selector": ".source em",
+      "front": "rgb(222, 191, 128)",
+      "back": "rgb(59, 53, 39)",
+      "ratio": 6.88
+    },
+    {
+      "selector": "aside [aria-current]",
+      "front": "rgb(222, 191, 128)",
+      "back": "rgb(43, 59, 46)",
+      "ratio": 6.71
+    },
+    {
+      "selector": ".mode button",
+      "front": "rgb(222, 191, 128)",
+      "back": "rgb(37, 57, 48)",
+      "ratio": 6.96
+    }
+  ]
+}

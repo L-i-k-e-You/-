@@ -1,0 +1,105 @@
+{
+  "name": "run-7f9f5702ee790a6e1822f7a3536a952e",
+  "at": "2026-12-21T16:50:45.542Z",
+  "build": {
+    "build": "ML01-1.0.1",
+    "files": {
+      "book.png": "9e505e69a0a38e920c41bdd7978e6892cca5ec6624603c7a6988f6ef71a9f1a2",
+      "glass.png": "945b24922a789671ba95cc596179b75625d054a6e9770eba28104725a12b7850",
+      "index.html": "33b4970f039b82377794a7d19435bfb971d9c71ad0d0c6b3bf68d472eb8ae4c9",
+      "mark0.png": "7ec4b353ca626901ffd376c7fc7e61132fd6503786faa1115018309822d7272d",
+      "mark1.png": "fbe975074925ae812be4abfab6f5a07aafef9b8bb14051010cf050a82e2cd39e",
+      "mark2.png": "2056e11817ec7dd1a5e62dfe28a41f9000775cd224a196e6cf27030a81315123",
+      "assets/index-CW19kv8e.js": "7ee6f02c55057cb35de0b3e55efd74618bbd7a2a5d6113e7d689f85c68ef08a9",
+      "assets/index-DY3kY8rv.css": "21e7ae446f77abc8f842cdf6069b1193c8072d8599336cad94fdbc63c6f6e1b4"
+    }
+  },
+  "events": [
+    {
+      "cursor": 10,
+      "durable": 0,
+      "instance": "af58aa2ac679fe4f2d44b36f12c09c3b",
+      "phase": "running",
+      "release": null,
+      "slot": "busy",
+      "task": "b9c6fcc92236eb128f7f3f60e01699ae",
+      "unsafe": false,
+      "url": "http://127.0.0.1:3534/",
+      "verified": false
+    },
+    {
+      "cursor": 22,
+      "durable": 10,
+      "instance": "af58aa2ac679fe4f2d44b36f12c09c3b",
+      "phase": "running",
+      "release": null,
+      "slot": "busy",
+      "task": "b9c6fcc92236eb128f7f3f60e01699ae",
+      "unsafe": false,
+      "url": "http://127.0.0.1:3534/",
+      "verified": false
+    },
+    {
+      "cursor": 53,
+      "durable": 26,
+      "instance": "af58aa2ac679fe4f2d44b36f12c09c3b",
+      "phase": "stopped",
+      "release": {
+        "attemptId": 1,
+        "checkedAt": 1797871853.074,
+        "evidenceRefs": [
+          "JobObject.ActiveProcesses",
+          "worker.lock/share=0"
+        ],
+        "gpu": "unused",
+        "locks": true,
+        "pendingReasons": [],
+        "process": true,
+        "releaseId": "05e4fb1fad7734c9a76d94080df57fef",
+        "taskId": "b9c6fcc92236eb128f7f3f60e01699ae"
+      },
+      "slot": "released",
+      "task": "b9c6fcc92236eb128f7f3f60e01699ae",
+      "unsafe": false,
+      "url": "http://127.0.0.1:3534/",
+      "verified": true
+    },
+    {
+      "cursor": 67,
+      "durable": 28,
+      "instance": "af58aa2ac679fe4f2d44b36f12c09c3b",
+      "phase": "stopped",
+      "release": {
+        "attemptId": 2,
+        "checkedAt": 1797871854.205,
+        "evidenceRefs": [
+          "JobObject.ActiveProcesses",
+          "worker.lock/share=0"
+        ],
+        "gpu": "unused",
+        "locks": true,
+        "pendingReasons": [],
+        "process": true,
+        "releaseId": "5bef013eb7a77f5f562f0148801b1725",
+        "taskId": "b9c6fcc92236eb128f7f3f60e01699ae"
+      },
+      "slot": "released",
+      "task": "b9c6fcc92236eb128f7f3f60e01699ae",
+      "unsafe": false,
+      "url": "http://127.0.0.1:3534/",
+      "verified": true
+    }
+  ],
+  "bad": [],
+  "checks": [
+    "M04 关掉全部网页后事件增加，重开仍是同一任务",
+    "M08/M10 接管、暂停、继续、让行与核验",
+    "M10 保存退出，显式交还本地自主",
+    "M07 离线禁写、自动重连、刷新重新配对",
+    "M03 正式服务退出后保留最后记录并提示离线"
+  ],
+  "pages": [],
+  "coldMs": 1319,
+  "url": "http://127.0.0.1:3534/",
+  "browser": "159.0.4402.72"
+}

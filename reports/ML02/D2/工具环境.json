@@ -1,0 +1,23 @@
+{
+  "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "sqlite": "3.53.4",
+  "scope": "runtime/venv only",
+  "packages": {
+    "annotated-doc": "0.0.7",
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "click": "8.5.1",
+    "fastapi": "0.168.4",
+    "h11": "0.16.0",
+    "idna": "3.22",
+    "opentelemetry-api": "1.46.2",
+    "pip": "26.2.2",
+    "pydantic": "2.14.4",
+    "pydantic_core": "2.50.5",
+    "pywin32": "312",
+    "starlette": "1.11.2",
+    "typing_extensions": "4.16.0",
+    "typing-inspection": "0.4.5",
+    "uvicorn": "0.58.0"
+  }
+}

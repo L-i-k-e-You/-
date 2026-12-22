@@ -1,0 +1,237 @@
+[
+  {
+    "name": "启动预览.cmd",
+    "hash": "9353E88C7FB4C506DCD3B00A44F20BAC000BBB0779567E0B5EF0B6F696DF575B",
+    "R8": true
+  },
+  {
+    "name": "dist\\assets\\charts-DrU7CAKY.js",
+    "hash": "401598DFF2E02CF7A772727B68EFF25C1BCB9607852555CF4F5BB82E9537078B",
+    "R8": true
+  },
+  {
+    "name": "dist\\assets\\index-CEynHyxf.css",
+    "hash": "36CD0BC0842ACB14B1A301D6BE1F1A869E37CD3CC878180BFAF678949E3D90E9",
+    "R8": true
+  },
+  {
+    "name": "dist\\assets\\index-CqIMLjh9.js",
+    "hash": "341CF5FF1E70A5F461397AD67F112449D8A1C9C8D55D9BDA869E6B4430A3274B",
+    "R8": true
+  },
+  {
+    "name": "dist\\assets\\renderer-CHLymjF9.js",
+    "hash": "807D98AAAC1F4805D318209BCE1D1F1B08456E7E106FF256ED5F4A687DCDD82F",
+    "R8": true
+  },
+  {
+    "name": "dist\\book.png",
+    "hash": "9E505E69A0A38E920C41BDD7978E6892CCA5EC6624603C7A6988F6EF71A9F1A2",
+    "R8": true
+  },
+  {
+    "name": "dist\\glass.png",
+    "hash": "945B24922A789671BA95CC596179B75625D054A6E9770EBA28104725A12B7850",
+    "R8": true
+  },
+  {
+    "name": "dist\\index.html",
+    "hash": "E0D8B03310A32ED7974C2C69D89E577F1DF8FDFF73FCEB785C7C74C9C25A2738",
+    "R8": true
+  },
+  {
+    "name": "dist\\mark0.png",
+    "hash": "7EC4B353CA626901FFD376C7FC7E61132FD6503786FAA1115018309822D7272D",
+    "R8": true
+  },
+  {
+    "name": "dist\\mark1.png",
+    "hash": "FBE975074925AE812BE4ABFAB6F5A07AAFEF9B8BB14051010CF050A82E2CD39E",
+    "R8": true
+  },
+  {
+    "name": "dist\\mark2.png",
+    "hash": "2056E11817EC7DD1A5E62DFE28A41F9000775CD224A196E6CF27030A81315123",
+    "R8": true
+  },
+  {
+    "name": "package-lock.json",
+    "hash": "5F71D7B48A0D7DCC6275AD0576B27F4AC75F9D7EA15DA15CAF401F1A83C94C6E",
+    "R8": true
+  },
+  {
+    "name": "package.json",
+    "hash": "546DD0C6127BE1CDF2CED3F3E4C70C93A01ADD5A3A65BDE2020AA26B9F76BECA",
+    "R8": true
+  },
+  {
+    "name": "README.md",
+    "hash": "8D13E6205AA360FBF32BA170564053686F626D182BAB7D471BE8EC8E0A675CC1",
+    "R8": true
+  },
+  {
+    "name": "src\\App.vue",
+    "hash": "F5119728ED16A07DFFAB00FEF1C4011C798B3E7C132623B1DC47CE072005C871",
+    "R8": true
+  },
+  {
+    "name": "src\\Conversation.vue",
+    "hash": "9EBA6FE3A09EE124A3CB48CD4851CB92B8BBDBBFCB24B9E7942B953D949AEACC",
+    "R8": true
+  },
+  {
+    "name": "src\\Data.vue",
+    "hash": "84BE83E77BBA61852E4C256B3D6DB29F20CC83E1C6E5B599918989ECBA3DC19D",
+    "R8": true
+  },
+  {
+    "name": "src\\Handoff.vue",
+    "hash": "7C17A7C133D4FA325F4918BDA310C038ADF383F48328699BE574F9776107BAAF",
+    "R8": true
+  },
+  {
+    "name": "src\\Home.vue",
+    "hash": "65B82DD6FB2706999004BBA12721900D406015FF1FF4448995AE40B1155654CE",
+    "R8": true
+  },
+  {
+    "name": "src\\main.ts",
+    "hash": "3EC059DDC6455ECEEDC83F6B9BF0C9805C1A60BEEE5C62B5F935DCC457B43E06",
+    "R8": true
+  },
+  {
+    "name": "src\\Models.vue",
+    "hash": "CF80D41ADF96B8CA0046BFF2C7F3B0EF03A1218EF8704170331A1EDC5A3B90BA",
+    "R8": true
+  },
+  {
+    "name": "src\\Monitor.vue",
+    "hash": "EE64512AFF4EA97815DCE356046F004D2FFA8D3E054EC908DDE4E51C761D5175",
+    "R8": true
+  },
+  {
+    "name": "src\\Packaging.vue",
+    "hash": "6C38B66FD4C121A82023CF0BFD93872EAA3B3B11C488F69FBDDEC3643E000F98",
+    "R8": true
+  },
+  {
+    "name": "src\\pages.ts",
+    "hash": "A99EA9432ECB3631D923F741FC41DBE1EF9A69914A06042CD22F08276D49FAC1",
+    "R8": true
+  },
+  {
+    "name": "src\\Pairs.vue",
+    "hash": "174E948E2D9C4E1D2D2F0BA76E4A5376F665E996324EBBD7C5BFACF209262719",
+    "R8": true
+  },
+  {
+    "name": "src\\Panels.vue",
+    "hash": "A38BD863E6D910DC67CD2EF1561DF49181DAA9676DF94A5766C505FB82FCC19A",
+    "R8": true
+  },
+  {
+    "name": "src\\Relations.vue",
+    "hash": "91546DCA750323917609E2E10432C3E309164D7A162A4EE847B01B2CDBDA90BF",
+    "R8": true
+  },
+  {
+    "name": "src\\Research.vue",
+    "hash": "73BDFD1A2CAFF799B698FB7A7146E29A4E279E1E02B7370C41533812F3AF7A88",
+    "R8": true
+  },
+  {
+    "name": "src\\Review.vue",
+    "hash": "C7544E661B29520C41554BAB0D391857A05E06A578F8C5E27211F0DF84E56B78",
+    "R8": true
+  },
+  {
+    "name": "src\\sessions.ts",
+    "hash": "DFCE5CD35FF63318DCC113498FC65EAB1EDC5A9D9DC4E5B71AA3856865232E73",
+    "R8": true
+  },
+  {
+    "name": "src\\Settings.vue",
+    "hash": "62D7DE23E7B99750F9EAE09711DD507A19CAAF98A2C3DE93B068DB5B785E9C3B",
+    "R8": true
+  },
+  {
+    "name": "src\\store.ts",
+    "hash": "E194346723498EFFEF565AA0F3B310440A4AA89D152FC84BA61E11EC5736574F",
+    "R8": true
+  },
+  {
+    "name": "src\\stream.ts",
+    "hash": "F054980A37D32E3A00089F2E95952077A92DD0C39EE353C9430637BAE5C695BF",
+    "R8": true
+  },
+  {
+    "name": "src\\TaskActions.vue",
+    "hash": "6E6869F19DC5F9D1D818C1ED0DA2B850C4DFF82FBFA2FCC1F3F3AE28E8E05601",
+    "R8": true
+  },
+  {
+    "name": "src\\theme.css",
+    "hash": "9CE3D5CAC2C61B0BC202385CB8A1DF5D2826D3E1E2A95655021694711EDF8F93",
+    "R8": true
+  },
+  {
+    "name": "src\\trial.ts",
+    "hash": "1D73BC5CF8072C6B487508F84FCC17FD034DCAC7AFFFAAE7A8845DA11ECA6B2D",
+    "R8": true
+  },
+  {
+    "name": "src\\Validation.vue",
+    "hash": "857B5DB103F16778A3BB72F5589DF102C566628E3D0687F11DAD32B6B695A46D",
+    "R8": true
+  },
+  {
+    "name": "tests\\check.cjs",
+    "hash": "DA4ABF3A2842F92BB8B3395C9FA72836C6189F18A42432530BCAE9E35461D3AD",
+    "R8": true
+  },
+  {
+    "name": "tests\\F2.cjs",
+    "hash": "DCBE8C09E3245C97B885D0E914E87440064F4DF08DDE09993D2CA7472333AEC0",
+    "R8": true
+  },
+  {
+    "name": "tests\\F3.cjs",
+    "hash": "D16768F66E29384B65140D831F89A8423C01F59FA4D01086AFCEDA95C5A62FC3",
+    "R8": true
+  },
+  {
+    "name": "tests\\F4.cjs",
+    "hash": "9EE0E57AB5A48ED24EA0B5CE2D01D36D8FD6D58A39D16EBB9654762289F88A9D",
+    "R8": true
+  },
+  {
+    "name": "tests\\F5.cjs",
+    "hash": "9B1447E0DB6B4FC003193DD2B3DD4A2F1D9B2634E33809C30067F9018B6382B4",
+    "R8": true
+  },
+  {
+    "name": "tests\\F6.cjs",
+    "hash": "022AEE2453467A25F5A3F85A2655CA22DE3BB6D6AEF96AD745716F13D0FE061D",
+    "R8": true
+  },
+  {
+    "name": "tests\\gallery.cjs",
+    "hash": "FD99557E7F629E169DECAEFF493A9007874A7060E879DCE38E81B1E34B8DB4F5",
+    "R8": true
+  },
+  {
+    "name": "tests\\index-check.cjs",
+    "hash": "682F076B17835CE4D2840AE08494ABF20BC1ACC250E396F8BCF07F0692FBB2CE",
+    "R8": true
+  },
+  {
+    "name": "tests\\zoom.cjs",
+    "hash": "07C1296C556C17CADAB7629735B3A80CA53F6C79A4EBB940BBB835D203674530",
+    "R8": true
+  },
+  {
+    "name": "verify.cmd",
+    "hash": "64BA847CD381121E2C88B9BA90418806C85AA7876587721AE9692BC42784F8BE",
+    "R8": true
+  }
+]

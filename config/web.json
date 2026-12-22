@@ -1,0 +1,14 @@
+{
+  "build": "ML01-1.0.2",
+  "integration": "ML02-D2.1",
+  "files": {
+    "book.png": "9e505e69a0a38e920c41bdd7978e6892cca5ec6624603c7a6988f6ef71a9f1a2",
+    "glass.png": "945b24922a789671ba95cc596179b75625d054a6e9770eba28104725a12b7850",
+    "index.html": "25b98628dfd54f7b868b78c7a567a84671f3b3e0e20420d813a06e36c05611c9",
+    "mark0.png": "7ec4b353ca626901ffd376c7fc7e61132fd6503786faa1115018309822d7272d",
+    "mark1.png": "fbe975074925ae812be4abfab6f5a07aafef9b8bb14051010cf050a82e2cd39e",
+    "mark2.png": "2056e11817ec7dd1a5e62dfe28a41f9000775cd224a196e6cf27030a81315123",
+    "assets/index-BuFW5BrL.js": "8df0a5bd4f1f7a3656dceeea22b6c51b6f14f84b144cf50203950f71462a7d83",
+    "assets/index-p9vMIsxg.css": "b0971b695f10e8387f0e5d26a7b59ef477158ef518a09bd8ccd4a82b650adb0f"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "observed": "2026-12-22T14:36:47.4129156+08:00",
+  "os": {
+    "Caption": "Microsoft Windows 11 家庭版 中文版",
+    "Version": "10.0.26300",
+    "BuildNumber": "26300"
+  },
+  "cpu": {
+    "Name": "13th Gen Intel(R) Core(TM) i9-13900HX",
+    "NumberOfCores": 24,
+    "NumberOfLogicalProcessors": 32
+  },
+  "ramBytes": 34359738368.0,
+  "displayRegistry": [
+    {
+      "DriverDesc": "Intel(R) UHD Graphics",
+      "DriverVersion": "32.0.101.7088",
+      "HardwareInformation.qwMemorySize": null
+    },
+    {
+      "DriverDesc": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "DriverVersion": "32.0.16.1074",
+      "HardwareInformation.qwMemorySize": 12878610432
+    }
+  ],
+  "projectDiskFreeBytes": 243348860928
+}

@@ -1,0 +1,46 @@
+module.exports = async ({ p, btn, click, has, txt, route, scene, snap, size, fits, ok, assert }) => {
+  await scene('等待时段');
+  await route('reading');
+  await snap('UI02');
+  await click('下一章');
+  await click('模拟补读当前片段');
+  await click('模拟补读当前片段');
+  await has('5 / 170');
+  await click('查看对应提取');
+  await has('解释行为');
+  await snap('UI03');
+  await click('查看反例');
+  await has('证据核对 · E043');
+  await click('查看原位置');
+  await has('虚构定位 3.5');
+  await click('人格档案');
+  await click('开场前 · r2');
+  await snap('UI04');
+  await click('定位正反证据');
+  await snap('UI05');
+  await p.getByRole('link', { name: '进入审核' }).click();
+  await p.getByRole('link', { name: '返回证据索引' }).click();
+  await has('证据核对 · E043');
+  await click('数据制作');
+  await snap('UI07');
+  await click('数据版本');
+  await snap('UI08');
+  for (const v of ['同源跨集', '权限不明', '评估隔离未确认']) {
+    await p.getByLabel('隔离演练').selectOption({ label: v });
+    assert(await btn('冻结版本预览').isDisabled());
+  }
+  await p.getByLabel('隔离演练').selectOption({ label: '检查通过' });
+  await click('冻结版本预览');
+  await click('确认模拟冻结');
+  await has('版本只读');
+  ok('C07 三项独立拦截及通过后确认冻结');
+  await click('证据管理');
+  await click('预览来源撤回');
+  await click('确认演示撤回');
+  await has('展览来源组已撤回');
+  await p.getByRole('link', { name: '查看受影响版本' }).click();
+  await has('阻断继续使用');
+  await snap('withdrawn');
+  ok('C06 重复补读去重、视角与反例、定位往返、来源撤回与失效');
+  await scene('等待时段');
+};

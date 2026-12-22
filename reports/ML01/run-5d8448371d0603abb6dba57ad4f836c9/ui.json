@@ -1,0 +1,375 @@
+{
+  "name": "run-5d8448371d0603abb6dba57ad4f836c9",
+  "at": "2026-12-22T05:17:03.282Z",
+  "build": {
+    "build": "ML01-1.0.2",
+    "files": {
+      "book.png": "9e505e69a0a38e920c41bdd7978e6892cca5ec6624603c7a6988f6ef71a9f1a2",
+      "glass.png": "945b24922a789671ba95cc596179b75625d054a6e9770eba28104725a12b7850",
+      "index.html": "b462b2d4980e29d48a01e56ddeedd4f3a407c6effa2e84dac2e2a56263a99638",
+      "mark0.png": "7ec4b353ca626901ffd376c7fc7e61132fd6503786faa1115018309822d7272d",
+      "mark1.png": "fbe975074925ae812be4abfab6f5a07aafef9b8bb14051010cf050a82e2cd39e",
+      "mark2.png": "2056e11817ec7dd1a5e62dfe28a41f9000775cd224a196e6cf27030a81315123",
+      "assets/index-CvGqQG2M.js": "6185f4bab7e4cec7054229601ea04916a77c93ef1b769b5065ff8b883a66d31a",
+      "assets/index-PwNDwp0G.css": "16b8ec687e5b49a2a797f4df3ff6fb29981df5becf6e21924b3cb8278e0a5d7a"
+    }
+  },
+  "events": [
+    {
+      "cursor": 11,
+      "durable": 0,
+      "instance": "c9fa5e5096a1daf338f325e8fcf8f7ae",
+      "phase": "running",
+      "release": null,
+      "slot": "busy",
+      "task": "48bc0b5a47b8715ac99dd5522c47eac0",
+      "unsafe": false,
+      "url": "http://127.0.0.1:9571/",
+      "verified": false
+    },
+    {
+      "cursor": 23,
+      "durable": 10,
+      "instance": "c9fa5e5096a1daf338f325e8fcf8f7ae",
+      "phase": "running",
+      "release": null,
+      "slot": "busy",
+      "task": "48bc0b5a47b8715ac99dd5522c47eac0",
+      "unsafe": false,
+      "url": "http://127.0.0.1:9571/",
+      "verified": false
+    },
+    {
+      "cursor": 52,
+      "durable": 26,
+      "instance": "c9fa5e5096a1daf338f325e8fcf8f7ae",
+      "phase": "stopped",
+      "release": {
+        "attemptId": 1,
+        "checkedAt": 1797916630.566,
+        "evidenceRefs": [
+          "JobObject.ActiveProcesses",
+          "worker.lock/share=0"
+        ],
+        "gpu": "unused",
+        "locks": true,
+        "pendingReasons": [],
+        "process": true,
+        "releaseId": "02702234dc1469638597fd2b54c82cf3",
+        "taskId": "48bc0b5a47b8715ac99dd5522c47eac0"
+      },
+      "slot": "released",
+      "task": "48bc0b5a47b8715ac99dd5522c47eac0",
+      "unsafe": false,
+      "url": "http://127.0.0.1:9571/",
+      "verified": true
+    },
+    {
+      "cursor": 67,
+      "durable": 29,
+      "instance": "c9fa5e5096a1daf338f325e8fcf8f7ae",
+      "phase": "stopped",
+      "release": {
+        "attemptId": 2,
+        "checkedAt": 1797916631.867,
+        "evidenceRefs": [
+          "JobObject.ActiveProcesses",
+          "worker.lock/share=0"
+        ],
+        "gpu": "unused",
+        "locks": true,
+        "pendingReasons": [],
+        "process": true,
+        "releaseId": "d16629be62b85e9a3b233705ed223e86",
+        "taskId": "48bc0b5a47b8715ac99dd5522c47eac0"
+      },
+      "slot": "released",
+      "task": "48bc0b5a47b8715ac99dd5522c47eac0",
+      "unsafe": false,
+      "url": "http://127.0.0.1:9571/",
+      "verified": true
+    },
+    {
+      "cursor": 87,
+      "durable": 32,
+      "instance": "c9fa5e5096a1daf338f325e8fcf8f7ae",
+      "operation": "f269f7a0f388297db93c74fc3bc4e0c2",
+      "phase": "stopped",
+      "release": {
+        "attemptId": 3,
+        "checkedAt": 1797916648.377,
+        "evidenceRefs": [
+          "JobObject.ActiveProcesses",
+          "worker.lock/share=0"
+        ],
+        "gpu": "unused",
+        "locks": true,
+        "pendingReasons": [],
+        "process": true,
+        "releaseId": "a0d657fd5cb5fa3b4d8be5ef16113477",
+        "taskId": "48bc0b5a47b8715ac99dd5522c47eac0"
+      },
+      "slot": "released",
+      "task": "48bc0b5a47b8715ac99dd5522c47eac0",
+      "unsafe": false,
+      "url": "http://127.0.0.1:9571/",
+      "verified": true
+    },
+    {
+      "cursor": 176,
+      "durable": 100,
+      "instance": "c9fa5e5096a1daf338f325e8fcf8f7ae",
+      "phase": "completed",
+      "release": {
+        "attemptId": 4,
+        "checkedAt": 1797916658.438,
+        "evidenceRefs": [
+          "JobObject.ActiveProcesses",
+          "worker.lock/share=0"
+        ],
+        "gpu": "unused",
+        "locks": true,
+        "pendingReasons": [],
+        "process": true,
+        "releaseId": "1768c870c76c671540b5cf220fe325ad",
+        "taskId": "48bc0b5a47b8715ac99dd5522c47eac0"
+      },
+      "slot": "released",
+      "task": "48bc0b5a47b8715ac99dd5522c47eac0",
+      "unsafe": false,
+      "url": "http://127.0.0.1:9571/",
+      "verified": true
+    }
+  ],
+  "bad": [],
+  "checks": [
+    "M04 关掉全部网页后事件增加，重开仍是同一任务",
+    "M08/M10 接管、暂停、继续、让行与核验",
+    "M10 保存退出，显式交还本地自主",
+    "M07 离线禁写、自动重连、刷新重新配对",
+    "M08 仅接管审核后可单独交还，运行范围不变",
+    "M08 双窗口确认，拒绝接管前的旧弹窗",
+    "validation M17/M22 与总状态",
+    "handoff M17/M22 与总状态",
+    "M20 全部 19 页，390/1024/1440 宽度与业务禁用",
+    "M20 刷新全部页面，模拟过期响应后缓存清除与重新配对",
+    "M05/M15 响应丢失查账，断网时用启动器让行",
+    "M10 浏览器确认编号任务完成及合计 5050",
+    "M03 正式服务退出后保留最后记录并提示离线"
+  ],
+  "pages": [
+    {
+      "id": 1,
+      "title": "工作台",
+      "route": "home",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 2,
+      "title": "原作阅读",
+      "route": "reading",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 3,
+      "title": "人格提取",
+      "route": "extraction",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 4,
+      "title": "人格档案",
+      "route": "profile",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 5,
+      "title": "证据管理",
+      "route": "evidence",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 6,
+      "title": "审核中心",
+      "route": "review",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 7,
+      "title": "数据制作",
+      "route": "samples",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 8,
+      "title": "数据版本",
+      "route": "datasets",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 9,
+      "title": "训练控制台",
+      "route": "training",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 10,
+      "title": "训练监控",
+      "route": "monitor",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 11,
+      "title": "重新量化",
+      "route": "quantization",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 12,
+      "title": "模型实验室",
+      "route": "lab",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 13,
+      "title": "版本管理",
+      "route": "versions",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 14,
+      "title": "系统设置",
+      "route": "settings",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 15,
+      "title": "纯模型体验",
+      "route": "experience/model",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 16,
+      "title": "人格增强体验",
+      "route": "experience/persona",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 17,
+      "title": "完整 Rel 体验",
+      "route": "experience/rel",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 18,
+      "title": "技术可行性验证中心",
+      "route": "validation",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    },
+    {
+      "id": 19,
+      "title": "自主推进与交接中心",
+      "route": "handoff",
+      "widths": [
+        390,
+        1024,
+        1440
+      ],
+      "reload": true
+    }
+  ],
+  "coldMs": 1205,
+  "url": "http://127.0.0.1:9571/",
+  "browser": "159.0.4402.72",
+  "emergencyMs": 245
+}

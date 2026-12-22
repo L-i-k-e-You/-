@@ -1,0 +1,121 @@
+{
+  "scale": 2,
+  "checks": [
+    {
+      "selector": ".mode h2",
+      "front": "rgb(242, 240, 231)",
+      "back": "rgb(32, 45, 37)",
+      "ratio": 12.57
+    },
+    {
+      "selector": ".mode p",
+      "front": "rgb(179, 196, 190)",
+      "back": "rgb(32, 45, 37)",
+      "ratio": 7.9
+    },
+    {
+      "selector": ".yes",
+      "front": "rgb(134, 213, 171)",
+      "back": "rgb(28, 62, 51)",
+      "ratio": 6.78
+    },
+    {
+      "selector": ".hero h2",
+      "front": "rgb(242, 240, 231)",
+      "back": "rgb(24, 46, 41)",
+      "ratio": 12.58
+    },
+    {
+      "selector": ".source em",
+      "front": "rgb(222, 191, 128)",
+      "back": "rgb(59, 53, 39)",
+      "ratio": 6.88
+    },
+    {
+      "selector": "aside [aria-current]",
+      "front": "rgb(222, 191, 128)",
+      "back": "rgb(43, 59, 46)",
+      "ratio": 6.71
+    },
+    {
+      "selector": ".mode button",
+      "front": "rgb(222, 191, 128)",
+      "back": "rgb(37, 57, 48)",
+      "ratio": 6.96
+    },
+    {
+      "selector": ".mode button:hover",
+      "front": "rgb(21, 36, 34)",
+      "back": "rgb(222, 191, 128)",
+      "ratio": 9.08
+    },
+    {
+      "selector": ".paper",
+      "front": "rgb(40, 45, 40)",
+      "back": "rgb(246, 240, 227)",
+      "ratio": 12.36
+    },
+    {
+      "selector": ".paper mark",
+      "front": "rgb(48, 40, 20)",
+      "back": "rgb(237, 222, 169)",
+      "ratio": 10.85
+    },
+    {
+      "selector": ".paper button",
+      "front": "rgb(40, 45, 40)",
+      "back": "rgb(235, 227, 210)",
+      "ratio": 10.99
+    },
+    {
+      "selector": ".paper button:hover",
+      "front": "rgb(40, 45, 40)",
+      "back": "rgb(222, 209, 174)",
+      "ratio": 9.25
+    },
+    {
+      "selector": ".paper.night",
+      "front": "rgb(242, 240, 231)",
+      "back": "rgb(14, 25, 24)",
+      "ratio": 15.71
+    },
+    {
+      "selector": ".paper.night mark",
+      "front": "rgb(48, 40, 20)",
+      "back": "rgb(237, 222, 169)",
+      "ratio": 10.85
+    },
+    {
+      "selector": ".stepView .alert",
+      "front": "rgb(248, 213, 145)",
+      "back": "rgb(57, 51, 38)",
+      "ratio": 8.9
+    },
+    {
+      "selector": ".stepView button:disabled",
+      "front": "rgb(179, 196, 190)",
+      "back": "rgb(35, 48, 46)",
+      "ratio": 7.53
+    },
+    {
+      "selector": ".steps .active",
+      "front": "rgb(248, 217, 148)",
+      "back": "rgb(36, 59, 55)",
+      "ratio": 8.74
+    }
+  ],
+  "focus": [
+    {
+      "selector": ".paper button:focus-visible",
+      "front": "rgb(21, 92, 99)",
+      "back": "rgb(246, 240, 227)",
+      "ratio": 6.74
+    },
+    {
+      "selector": ".steps button:focus-visible",
+      "front": "rgb(142, 217, 229)",
+      "back": "rgb(22, 37, 35)",
+      "ratio": 9.98
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "time": "2026-12-22T14:49:03.017891+08:00",
+  "pages": [
+    {
+      "tree": "https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "entry": "00001-of-00033.safetensors",
+      "license": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/LICENSE",
+      "licenseSHA256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    },
+    {
+      "tree": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q4_K_XL",
+      "entry": "00001-of-00002.gguf",
+      "license": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/raw/3260a77d6f04ad2a5b227b1915b6a1d148140fad/LICENSE",
+      "licenseSHA256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    },
+    {
+      "tree": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4/tree/b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+      "entry": "00001-of-00011.safetensors",
+      "license": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4/raw/b5e5f103d0413640b83981af5b9cb932fd0e6d53/LICENSE",
+      "licenseSHA256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    },
+    {
+      "tree": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/tree/162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+      "entry": "model.safetensors",
+      "license": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/raw/162f0a55c9d0649a91eaf7d4514df15f6c5c95c8/LICENSE",
+      "licenseSHA256": "233865af62bb52d7674c43c1478f1744c9022aee9561085296fdfbc7d1b384ea"
+    }
+  ],
+  "python": {
+    "url": "https://raw.githubusercontent.com/unslothai/unsloth/2d37cab6f732e8c971e98616f64cfb6abe684e9c/pyproject.toml",
+    "sha256": "c834b0580a3a76802bf3c82a6738cf1f1faff24dde0e7b58e4318d38f1638109",
+    "requirement": "requires-python = \">=3.9,<3.15\""
+  }
+}
