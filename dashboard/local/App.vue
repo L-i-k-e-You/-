@@ -12,6 +12,22 @@ const d = useControl(),
 const s = computed(() => d.snapshot),
   page = computed(() => Number(route.meta.id));
 const notes: Record<string, string> = {
+  'ml02.env.window': '只给原监督器的纯 CPU 环境检查设定独占时段，不加载权重。',
+  'ml02.env.build': '用同一 Job、同一训练 Python 做纯 CPU 启动核对，不发问题、不训练。',
+  'ml02.v2p.window':'此票仅限 V2 实物坐标核验，不能启动训练、O 或 N0。',
+  'ml02.v2p.build':'在本机 ML01 已确认时段内，用冻结 GGUF 核 40 个适配位置；不更新正式模型。',
+  'ml02.v2s.window':'仅给一次独立 SSD 暂存的技术映射核验设定原独占时段。',
+  'ml02.v2s.build':'已核双分片；低内存时退出，不发送问题或训练。',
+  'ml02.v2w.window':'仅给有内存驻留上限的实物坐标核验设原独占时段。',
+  'ml02.v2w.build':'仅训练子进程14 GiB工作集上限；保留原显存、内存与让行保护，不发题不训练。',
+  'ml02.v2a.window':'仅为一次精确40个投影的技术核验设原独占时段。',
+  'ml02.v2a.build':'严格按完整路径安装80个适配张量并逐项核验；不授权训练或发问。',
+  'ml02.v2g.window':'仅为核验40个真实投影设原独占时段。',
+  'ml02.v2g.build':'以原生检查点模式装配，逐投影取回核验；不反传、不训练、不发题。',
+  'ml02.o.window':'仅限同一时段内的 O 原包独立只读首答。',
+  'ml02.o.build':'仅运行一次合成开发对照。既有服务不动。',
+  'ml02.n0.window':'仅限只读 RadixArk 输入的 N0 CPU 构建。',
+  'ml02.n0.build':'本机 CPU 构建全新 N0，不覆盖原模型，不进行训练。',
   'd1.select': '在此隔离实例的全部页面切换测试修订。保留原回执，原确认失效，不继承证据。',
   'd1.record':
     '只在测试账本登记一条虚构回执。无文件、执行器、GPU 或模型操作。重复提交不能增加尝试。',
@@ -129,7 +145,7 @@ function pair() {
         <main>
           <div class="heading">
             <h1 tabindex="-1">{{ labels[page - 1] }}</h1>
-            <small>UI{{ String(page).padStart(2, '0') }} · 无模型</small>
+            <small>UI{{ String(page).padStart(2, '0') }} · {{ d.tech?.conditionalTrial ? '本机技术验证' : '无模型' }}</small>
             <div class="tools">
               <small>最近核验 {{ clock(s?.observedAt) }}</small
               ><button @click="d.refresh" aria-label="重新读取"><RefreshCw /></button>
@@ -179,15 +195,15 @@ function pair() {
                 >{{
                   d.tech.mode === 'fixture'
                     ? d.tech.experimentId + ' · r' + d.tech.revision
-                    : 'ML02 无真实实验'
+                    : d.tech.realExecution ? 'ML02 已有真实技术回执' : 'ML02 尚无真实回执'
                 }}
-                · 真实执行关闭</span
+                · {{ d.tech.conditionalTrial ? '正式人格训练未放行' : '真实执行关闭' }}</span
               >
               <span v-if="d.tech?.plan" data-testid="d2-state"
-                >{{ d.tech.plan.status }}
+                >{{ d.tech.realExecution ? '历史预案：' : '' }}{{ d.tech.plan.status }}
                 {{ d.tech.plan.revision ? '· 预案 r' + d.tech.plan.revision : '' }}</span
               >
-              <span v-else>ML02 协议不兼容 · 技术入口停用，仍可核查 ML01 或让行</span>
+              <span v-else-if="!d.tech">ML02 协议不兼容 · 技术入口停用，仍可核查 ML01 或让行</span>
             </div>
             <div class="alert" v-if="s.resources.slot === 'pending'">
               释放待核，禁止派发。请到交接中心查看未核项。

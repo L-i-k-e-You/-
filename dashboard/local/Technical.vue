@@ -35,7 +35,7 @@ const receipt = computed(() => d.found);
       <div class="line">
         <h2><ClipboardList /> {{ fixture ? 'D1 虚构实验' : 'ML02 技术验证' }}</h2>
         <em v-if="fixture">虚构通过 {{ x.checked }} / 8 · 不计真实成绩</em>
-        <em v-else>无实验 · 未计分</em>
+        <em v-else>{{ x.realExecution ? '已实测 · 总体验收未完成' : '无实验 · 未计分' }}</em>
       </div>
       <div class="tech-facts">
         <div>
@@ -80,7 +80,7 @@ const receipt = computed(() => d.found);
                   ? '缺 ' + s.missingEvidence.join('、')
                   : s.state === '失败'
                     ? '对照未达到判据'
-                    : '虚构证据齐备'
+                    : fixture ? '虚构证据齐备' : '真实回执已核'
               }}
             </p>
             <details v-if="s.evidence.length || s.units.length">
@@ -108,7 +108,7 @@ const receipt = computed(() => d.found);
           <summary>查看本修订报告</summary>
           <p>
             {{ x.technicalVerdict }} · {{ x.rollbackState }} · {{ x.releaseState }} ·
-            ML02 整体未验收。实际资源与耗时未测。
+            ML02 整体未验收。{{ x.realExecution ? '已完成步骤的资源与耗时见该步回执。' : '实际资源与耗时未测。' }}
           </p>
           <p v-if="fixture">
             虚构输入 {{ x.inputDigest }}。预置证据标为 seed，不代表有执行任务。只有本修订的回执参与展示。

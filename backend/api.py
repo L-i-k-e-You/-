@@ -10,7 +10,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 
 from . import ml02
-from .control import ACTIONS, ERRORS, Denied
+from .control import IDLE, ACTIONS, ERRORS, Denied
 from .platform_win import BUILD, ROOT, VERSION, WEB, checked, digest, encode, uid
 from .storage import INPUT, SCHEMA, now
 
@@ -189,9 +189,9 @@ def snapshot(c, sid):
                 held=m["held"],
                 reason=c.window_reason(),
                 restored=m["restored"],
-                scope="selfcheck",
+                scope=(m["window"] or {}).get("scope","selfcheck"),
             ),
-            resources=dict(slot=m["slot"], release=m["release"], gpu="unused", observedAt=obs),
+            resources=dict(slot=m["slot"], release=m["release"], gpu=((m["release"] or {}).get("gpu","pending") if m["slot"] in ("released","pending") else "reserved" if t and t.get("kind") in ("ml02.v2","ml02.v2p","ml02.v2s","ml02.v2w","ml02.v2a","ml02.v2g","ml02.o","ml02.os","ml02.n0r","ml02.oh","ml02.hr") and m["slot"] not in IDLE else "unused"), observedAt=obs),
             control=dict(
                 run=owner("run"), review=owner("review"), version=m["control"], changes=m["changes"][-10:]
             ),
@@ -348,7 +348,7 @@ def application(c, sessions, host):
             return JSONResponse(result, 202 if accepted else 200, headers=HEADERS)
         except Denied as e:
             return JSONResponse(
-                dict(code=e.code, detail=ERRORS.get(e.code, e.code)), e.status, headers=HEADERS
+                dict(code=e.code, detail=ERRORS.get(e.code, e.code), **({"resourceReason":e.resource_reason} if e.resource_reason in ("DEVICE_ID","GPU_ACCOUNTING","FOREIGN_ENGINE","GPU_VRAM","GPU_PROCESS_MEMORY","GPU_MEMORY_CHANGE","GPU_NOT_QUIET","HOST_MEMORY","GPU_JOB_OWNERSHIP","GPU_CPU_ROLE_COMPUTE","GPU_CPU_ROLE_GRAPHICS","GPU_ENGINE_UNCLASSIFIED","GPU_ENGINE_UNOBSERVED") else {})), e.status, headers=HEADERS
             )
         except (TypeError, ValueError, OverflowError, TimeoutError, RecursionError):
             return JSONResponse(dict(code="REQUEST", detail=ERRORS["REQUEST"]), 422, headers=HEADERS)

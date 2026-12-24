@@ -7,7 +7,7 @@ from . import d2
 from .platform_win import ROOT, checked, digest
 from .storage import now
 
-INTEGRATION = "ML02-D2.1"
+INTEGRATION = "ML02-D3.0"
 DECISION = "config/ml02-d01-owner.json"
 DECISION_SHA = "54f670f82936f6cefd703c641ccf18d8a2dc76dd659f4bf9f31e989f789d8aaf"
 AUDIT = "reports/ML02/browser-9336d36db8816348dd4df0900bced0ee/audit.json"
@@ -94,6 +94,8 @@ def for_page(snapshot, page):
     )
     summary = {k: tech[k] for k in fields}
     summary.update(viewOnly=True, actions=[], steps=[], comparisons=[], artifacts=[])
+    if tech.get("conditionalTrial"):
+        summary.update(conditionalTrial=True,inputDigest=tech["inputDigest"])
     if "plan" in tech:
         summary["plan"] = tech["plan"]
     if page == 8:
@@ -167,19 +169,23 @@ def report(c, sid, ml01):
         c.fixture(result, sid, ml01)
     else:
         d2.attach(result, ml01)
+        if hasattr(c, "present_ml02"):
+            c.present_ml02(result, sid, ml01)
     return result
 
 
 def page_capabilities(pages, state):
     for page in pages:
         i = page["page"]
+        if i == 18 and state.get("realExecution") and state.get("conditionalTrial"):
+            page["reason"] = state["current"] or state["technicalVerdict"]
         page["ml02"] = {
             "role": ROLES.get(i, "isolated"),
             "mode": state["mode"],
             "revision": state["revision"],
             "planRevision": state.get("plan", {}).get("revision"),
             "experimentId": state["experimentId"],
-            "realExecution": False,
+            "realExecution": state["realExecution"],
             "purpose": "仅技术验证",
             "actions": [a["action"] for a in state["actions"] if a["page"] == i and not a["reason"]],
         }

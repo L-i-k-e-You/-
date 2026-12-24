@@ -68,9 +68,9 @@ ERRORS = {
 
 
 class Denied(Exception):
-    def __init__(self, code, status=409):
+    def __init__(self, code, status=409, resource_reason=None):
         super().__init__(code)
-        self.code, self.status = code, status
+        self.code, self.status, self.resource_reason = code, status, resource_reason
 
 
 def local_day(t):
@@ -112,8 +112,15 @@ class Center:
                 review=None,
             )
             d.event("startup")
-        if self.m["slot"] not in IDLE:
-            t = self.task()
+        # A historical unknown is final for that attempt. Never extend its duration on restart.
+        t = self.task() if self.m["slot"] not in IDLE else None
+        a = d.get("attempts", t["dispatch"]) if t else None
+        prior = d.get("releases", a["releaseId"]) if a and a.get("releaseId") else None
+        closed_unknown = (self.m["slot"] == "pending" and t and t.get("phase") == "pending"
+                          and a and a.get("endedAt") is not None and a.get("phase") == "pending"
+                          and a.get("reasonCode") == "RELEASE_UNKNOWN" and prior and self.m.get("release") == prior
+                          and prior["taskId"] == t["taskId"] == a["taskId"] and prior["attemptId"] == a["attemptId"] == t["attemptId"])
+        if self.m["slot"] not in IDLE and not closed_unknown:
             process = recovered_process(t["dispatch"])
             self.lock_path(t).parent.mkdir(exist_ok=True)
             locks = lock_free(self.lock_path(t))
@@ -630,7 +637,7 @@ class Center:
         except Exception as e:
             raise SaveError from e
 
-    def finish(self, dispatch, process, locks, reason):
+    def finish(self, dispatch, process, locks, reason, *, device=None, process_evidence=None):
         d = self.data
         with d.tx():
             self.inhibit.set()
@@ -638,18 +645,31 @@ class Center:
             a = d.get("attempts", dispatch)
             if t["dispatch"] != dispatch:
                 raise RuntimeError("ATTEMPT")
-            good = process and locks
+            if device is None and t.get("kind") in ("ml02.v2","ml02.v2p","ml02.v2s","ml02.v2w","ml02.v2a","ml02.v2g","ml02.o","ml02.os","ml02.n0r","ml02.oh","ml02.hr","ml02.gzerorep","ml02.gzeroreopen","ml02.gzeroattested","ml02.v5microfocus","ml02.booktrain2","ml02.v2probe130",'ml02.v2shared14',"ml02.booktrain130","ml02.booktrain130lr","ml02.booktraincourse","ml02.booknativeprob","ml02.booknativeprob2","ml02.bookcontrastg80native","ml02.bookfitnative","ml02.bookfit","ml02.bookfitfocus","ml02.bookfitmemft","ml02.bookcoursememft","ml02.bookcourseexplicit",'ml02.bookcoursebidirectional','ml02.bookcoursebid139','ml02.bookfactg0','ml02.bookfact139train','ml02.bookfactg1','ml02.bookfactnewg0','ml02.bookfactepoch2','ml02.bookfactepoch3','ml02.bookfactepoch4','ml02.bookfactepoch5','ml02.bookfactg80','ml02.bookfactg80causal','ml02.bookfactbalanceg96causal','ml02.bookfactg80native','ml02.bookfactg80pairgrad','ml02.bookfactg80pairgraph','ml02.bookfactbalanceg80','ml02.bookfactbalance96','ml02.bookfactbalance96rest','ml02.bookfactbalanceg96','ml02.bookcontrast139train','ml02.bookcontrast139continue'):
+                device={"verified":False,"reason":"original supervisor cannot attest device release"}
+            good = process and locks and (device is None or device.get("verified") is True)
             released = dict(
                 releaseId=uid(),
                 taskId=t["taskId"],
                 attemptId=t["attemptId"],
                 process=process,
                 locks=locks,
-                gpu="unused",
+                gpu=("unused" if device is None else "released" if device.get("verified") is True else "pending"),
                 checkedAt=now(),
                 evidenceRefs=["JobObject.ActiveProcesses", "worker.lock/share=0"],
                 pendingReasons=[k for k, v in [("process", process), ("locks", locks)] if not v],
             )
+            if process_evidence is not None:
+                evidence = process_evidence
+                allowed = ("normal_zero", "terminated_zero", "active_after_deadline", "query_failed", "supervisor_wait_failed", "finish_failed")
+                if (set(evidence) == {"result", "activeProcesses", "elapsedMs"} and evidence["result"] in allowed
+                    and (evidence["activeProcesses"] is None or type(evidence["activeProcesses"]) is int and evidence["activeProcesses"] >= 0)
+                    and type(evidence["elapsedMs"]) is int and evidence["elapsedMs"] >= 0):
+                    released["processEvidence"] = evidence
+            if device is not None:
+                released["deviceEvidence"] = device
+                released["evidenceRefs"].append("GPUProcessMemory + nvidia-smi")
+                if device.get("verified") is not True:released["pendingReasons"].append("gpu")
             d.save("releases", released["releaseId"], released)
             self.m.update(
                 held=True,
@@ -668,7 +688,7 @@ class Center:
                 else "cancelled"
                 if t["phase"] == "cancelling"
                 else "completed"
-                if t["durableStep"] == 100
+                if t["durableStep"] == (1 if t.get("atomicReceiptVersion")==1 else 100)
                 else "stopped"
                 if t["checkpointRef"]
                 else "failed"

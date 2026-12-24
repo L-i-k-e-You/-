@@ -37,6 +37,8 @@ const requires: Record<number, string[]> = {
   16: ['合格人格包', '知识与档案授权', '外部记忆关闭证据'],
   17: ['独立集成授权', '隔离环境', '访问权限验证'],
 };
+const bjFormat = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+const beijing = (v?: number) => typeof v === 'number' && Number.isFinite(v) ? bjFormat.format(new Date(v * 1000)) : '未记录';
 const d = useControl(),
   s = computed(() => d.snapshot!),
   t = computed(() => s.value.task),
@@ -141,12 +143,13 @@ async function copy() {
     :id="id"
     :x="d.tech"
   />
-  <D2Plan
-    v-if="d.tech?.plan && d.tech.dossier && !d.tech.viewOnly"
-    :id="id"
-    :plan="d.tech.plan"
-    :d="d.tech.dossier"
-  />
+  <template v-if="d.tech?.plan && d.tech.dossier && !d.tech.viewOnly">
+    <details v-if="d.tech.realExecution && [1,18,19].includes(id)" class="panel section">
+      <summary>查看历史 D2 预案（当时的缺口与估算，不是本机实时进度）</summary>
+      <D2Plan :id="id" :plan="d.tech.plan" :d="d.tech.dossier" />
+    </details>
+    <D2Plan v-else :id="id" :plan="d.tech.plan" :d="d.tech.dossier" />
+  </template>
   <template v-if="id === 1">
     <div class="grid wide">
       <section class="hero">
@@ -485,7 +488,7 @@ async function copy() {
           本机配对与快照 <span>{{ d.online ? '本次已核对' : '连接待核' }}</span>
         </div>
         <div class="row">
-          最近自检
+          {{ t?.kind?.startsWith('ml02.') ? '最近技术任务（单次）' : '最近自检' }}
           <span>{{ t ? label(t.phase) + ' · 已存 ' + t.durableStep : '尚无本机任务' }}</span>
         </div>
         <div class="row">
@@ -506,10 +509,18 @@ async function copy() {
       </section>
       <section class="panel">
         <div class="line">
-          <h2>ML02 未验证</h2>
+          <h2>{{ d.tech?.realExecution ? 'ML02 整体尚未验收' : 'ML02 未验证' }}</h2>
           <LockKeyhole />
         </div>
-        <p>{{ feature.reason }}</p>
+        <p>{{ d.tech?.realExecution ? d.tech.current : feature.reason }}</p>
+        <template v-if="d.tech?.progressSummary">
+          <p>当前北京时间：{{ beijing(d.displayEpoch) }}<br />最近一次状态快照（北京时间）：{{ beijing(s.observedAt) }}</p>
+          <div v-for="r in d.tech.progressSummary" :key="r.label" class="ml02-progress-row">
+            <div class="line"><strong>{{ r.label }}</strong><span>{{ r.state }}</span></div>
+            <p>{{ r.detail }}</p>
+          </div>
+          <p><strong>下一步：</strong>{{ d.tech.next }}</p>
+        </template>
         <div class="row" v-for="reason in d.tech?.reasons" :key="reason">
           {{ reason }}<em>受阻</em>
         </div>
@@ -518,7 +529,7 @@ async function copy() {
             d.tech?.priorReview?.date
           }}
         </p>
-        <p>本人决定仅覆盖无模型接入。ML02 整体未验收，虚构演练不计分。</p>
+        <p>{{ d.tech?.conditionalTrial ? '已授权范围限技术验证，不是正式人格训练许可；独立效果仅认实际回执。' : '本人决定仅覆盖无模型接入。ML02 整体未验收，虚构演练不计分。' }}</p>
       </section>
     </div>
   </template>
@@ -549,7 +560,7 @@ async function copy() {
         </p>
         <p v-if="id >= 15 && id <= 17">技术验证包无体验权限。改名、缓存和直达地址均不能授权。</p>
         <p v-if="id >= 2 && id <= 7">本页不读取技术留出，不接收技术实验结果。</p>
-        <p v-if="id === 11">预定路线为同源模型、合并、NVFP4 量化与本地打包。各步骤均未执行。</p>
+        <p v-if="id === 11">{{ d.tech?.realExecution ? '技术构建与实测以上方回执为准，最终交付与正式人格训练未放行。' : '预定路线为同源模型、合并、NVFP4 量化与本地打包。各步骤均未执行。' }}</p>
         <div class="actions">
           <button v-for="a in actions[id]" :key="a" disabled><LockKeyhole />{{ a }}</button>
         </div>

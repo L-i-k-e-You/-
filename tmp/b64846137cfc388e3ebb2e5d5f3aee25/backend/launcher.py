@@ -1,2 +1,0 @@
-import subprocess,sys
-sys.exit(subprocess.call(['D:\\维多利加模型训练\\runtime\\venv\\Scripts\\python.exe', '-I', '-B', 'D:\\维多利加模型训练\\tmp\\25cd8bcea39c4e5a9d4dcc7a2f6350bc-startup.py', 'D:\\维多利加模型训练\\tmp\\b64846137cfc388e3ebb2e5d5f3aee25']))

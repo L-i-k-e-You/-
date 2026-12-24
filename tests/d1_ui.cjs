@@ -194,7 +194,10 @@ async function all(mode) {
       assert(text.includes('v' + last.control.version));
       assert(!/演示场景|模拟量化|D04|CP-300/.test(text));
       if (mode === 'local') assert(!/虚构通过|D1-EX|原包已恢复/.test(text));
-      if (mode === 'fixture') assert(text.includes('D1-EX · r2'));
+      if (mode === 'fixture') {
+        assert(text.includes('D1-EX · r2'));
+        assert(!text.includes('ML02 协议不兼容'), 'valid fixture must not show protocol error on UI' + i);
+      }
       if ((i >= 2 && i <= 8) || (i >= 15 && i <= 17)) {
         assert(
           x.viewOnly &&

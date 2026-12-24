@@ -1,1 +1,22 @@
-{"build":"ML01-1.0.2","files":{"backend/api.py":"07b88292dcb780d003b6cb4166b79454be0a31ba6754a6c5fc3ce288ad1896d3","backend/control.py":"1b405799f5d39a94c72a1ac7c8025786ffb416f76db48caa4afc46acc9d753a1","backend/d2.py":"fdf5151afd1d61c441272aba9bf1ba48041e26758771e750c6c1cef3def30c56","backend/evidence.py":"f90b24f85b5e0e00a4d8136dd2eb62fe797a18112de2d99bfdbac05e03012145","backend/launcher.py":"5556bf2ded3a2781d3680fe3ea44298252dc98633ddd7a066ad046f9169d198f","backend/ml02.py":"b6d8dd317589465353c2bcbaf8a2ab1da0d7e8d815d168cb630aa23a0c82956c","backend/platform_win.py":"a612d4a924cb7ffdfb5fd8aa377d776afa4f215ba06239a3eef2a7bf5acebeda","backend/storage.py":"572d8d20462a6cf436d4952985303a6f7b9afce9a483f7bac6dc35ae4662a6ee","config/requirements.txt":"f29ae95dab048c5a15356c5180a5e264bc7eee19ca8e89f63d9a3f4ae3f46cd3","config/web.json":"0621dcd3dbe9835c27286928a2d72ae16e3c38182acf62d39cfaa14f0a094911","workers/selfcheck/number.py":"003fa1e3a89e8f430110ffc4005bc2a2d794628ce2fc8adf2e58e3c902bf0c85","启动维多利加研究中心.cmd":"cacdc34767ab9010fff3c9589305ce1cbef1b27a1ff2d3ae031e2f40804d192b"},"python":"3.15.2","sqlite":"3.53.4"}
+{
+  "build": "ML01-1.0.2",
+  "files": {
+    "backend/api.py": "b92c6d06df424ca35bb018eb4d62d9c5f82f7ba0042be8fb978ef265812a5413",
+    "backend/control.py": "67f5a63a1c8d41a3850fc67f74f601fa977a66d945322b1783181955348fb182",
+    "backend/d2.py": "fdf5151afd1d61c441272aba9bf1ba48041e26758771e750c6c1cef3def30c56",
+    "backend/evidence.py": "f90b24f85b5e0e00a4d8136dd2eb62fe797a18112de2d99bfdbac05e03012145",
+    "backend/launcher.py": "045b9867f779bf1be851c741f6d271662a93fb909759b2b1fdbdf580335f2026",
+    "backend/ml02.py": "b257b8a8dc5fa438e30eba6a001190e770fe5603fb594f11ea1916d872894f95",
+    "backend/ml02_exec.py": "0da5d64e15cfbda3f4d0b99ac67ba7a269434d792704cab45ed8e66e53f56ff6",
+    "backend/platform_win.py": "a612d4a924cb7ffdfb5fd8aa377d776afa4f215ba06239a3eef2a7bf5acebeda",
+    "backend/storage.py": "0b49d0326c793ebf5a9a831a8fa731f6df2552375266c0935e91840bd2748e78",
+    "config/requirements.txt": "f29ae95dab048c5a15356c5180a5e264bc7eee19ca8e89f63d9a3f4ae3f46cd3",
+    "config/web.json": "48a6d7467e6ebe9f875bf1ab5fd3b7909d669645bf300c4ae1df9d466ab4302c",
+    "workers/ml02_tech.py": "a2ff7db73b2c7872d555e5e711a98ed5aafe68b25b79c304dc7ffa18b2bc2ba7",
+    "workers/ml02_text.py": "e0c2a33201c374fb3622b5aed4568e221dea2e3017e582885d0043583ffd5443",
+    "workers/selfcheck/number.py": "003fa1e3a89e8f430110ffc4005bc2a2d794628ce2fc8adf2e58e3c902bf0c85",
+    "启动维多利加研究中心.cmd": "cacdc34767ab9010fff3c9589305ce1cbef1b27a1ff2d3ae031e2f40804d192b"
+  },
+  "python": "3.15.2",
+  "sqlite": "3.53.4"
+}

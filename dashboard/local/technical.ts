@@ -133,6 +133,8 @@ export type Dossier = {
   evidence: Record<string, string>;
 };
 export type Tech = {
+  progressSummary?: { label: string; state: string; detail: string }[];
+  conditionalTrial?: boolean;
   plan?: Plan;
   plannedPartitions?: number;
   dossier?: Dossier;
@@ -192,7 +194,7 @@ export type Tech = {
   }[];
 };
 
-export const integration = 'ML02-D2.1';
+export const integration = 'ML02-D3.0';
 function validPlan(x: Tech) {
   const p = x.plan,
     d = x.dossier;
@@ -218,8 +220,9 @@ export function compatible(x: Tech | undefined, control: number, policy: number)
     x.contract === 1 &&
     x.integration === integration &&
     validPlan(x) &&
+    (x.progressSummary === undefined || (Array.isArray(x.progressSummary) && x.progressSummary.length <= 12 && x.progressSummary.every(row => row && typeof row.label === 'string' && typeof row.detail === 'string' && typeof row.state === 'string'))) &&
     x.accepted === false &&
-    x.realExecution === false &&
+    (x.realExecution === false || (x.conditionalTrial === true && x.mode === 'local' && x.realExecution === true)) &&
     x.personaTraining === false &&
     x.controlVersion === control &&
     x.policyVersion === policy &&
@@ -236,7 +239,14 @@ export function compatible(x: Tech | undefined, control: number, policy: number)
     Array.isArray(x.actions) &&
     Array.isArray(x.artifacts) &&
     Array.isArray(x.comparisons) &&
-    ((x.mode === 'local' &&
+    ((x.mode === 'local' && x.conditionalTrial === true && x.revision === 13 &&
+      x.experimentId === 'ML02-dual-20261223' && x.inputDigest === '934bed6b1e7816d303869e82d67fb3f969aba80d2edfabc43633763a7509ffe0' &&
+      x.actions.every((a) => {
+        const keys: Record<string,string> = {"v5aligned":"ML02:V5:aligned-unit-16:8b960027f19c","galigned":"ML02:V5:aligned-unit-first:8b960027f19c","greform":"ML02:V5:matched-compute-eval:4abc3c8690c2","v5reformresume":"ML02:V5:matched-resume12:046f93e3d49a","v5reform":"ML02:V5:matched-supervision-only:71a47fc0ad82","gunit":"ML02:V5:one-comparison-one-mark:cb49ba778375","gmap":"ML02:V5:codebook-public-diagnosis:7da6f1dff5cd","gtask":"ML02:V5:explicit-deliverable-diagnosis:3101e8a6ab92","gbrief":"ML02:V5:public-1sentence-diagnosis:044a7cbd24be","gsuperbase":"ML02:V5:public-headroom-before-supervision:103465d5e064","gtrainprob":"ML02:V5:native-trained-causal:33a081c33449","v5second":"ML02:V5:owner-second-epoch:a6497b51662e","gsecond":"ML02:V5:public-paired-32:82857c0c3343","env":"ML02:V2:startup:cpuonly","v2g":"ML02:V2:QSA:native:96e2acce","os":"ML02:V3:original:stdio:018fd483de95","n0":"ML02:V3:RadixArk:N0:cpu","n0r":"ML02:V3:N0:stdio:cba77972","hc":"ML02:V3:same-Radix:hc-fp8:efa047785c37","oh":"ML02:V3:O:HC-pair:efa047785c37","hr":"ML02:V3:N0:HC-pair:efa047785c37","hc1":"ML02:V3:vendor:one-copy:81d314ec135c","hc1r":"ML02:V3:native:one-copy-quiet:7c87ab317321","v4":"ML02:V4:synthetic:steps1-4-native-save:18d04a2e6e4b","v5":"ML02:V5:synthetic:resume5-16-native-deferred:75804e319940","g0dev":"ML02:V5:G0:public-calibration:ca927168d4fe","g1dev":"ML02:V5:G1:public-calibration:ca927168d4fe","gprob":"ML02:V5:official-CPU:causal-logprob:21f343d855e1","gdev192":"ML02:V5:official-CPU:public-first-192:34067c876364","gdevcpu":"ML02:V5:official-CPU:public-stops-and-panel:b9496a58b1eb","g0cpu":"ML02:V5:G0:official-CPU-reference:023432e91f52","g0panel":"ML02:V5:G0:fixed-dev-panel:a1285ca0e251","g0eager":"ML02:V5:G0:vendor-eager-verified:5dea48aa770c","g1eager":"ML02:V5:G1:vendor-eager-verified:5dea48aa770c","g0warm":"ML02:V5:G0:native-priming:a40e48235dab","g1warm":"ML02:V5:G1:native-priming:a40e48235dab"};
+        const m=/^ml02\.([a-z0-9]+)\.(window|build)$/.exec(a.action);
+        if (!m || !Object.prototype.hasOwnProperty.call(keys,m[1]) || a.page !== 11 || a.params.inputs !== x.inputDigest || a.params.scope !== keys[m[1]]) return false;
+        return m[2]==='window' ? a.params.seconds === 2400 && a.params.margin === 600 && a.params.exclusive === true && Object.keys(a.params).length===5 : Object.keys(a.params).length===2;
+      })) || (x.mode === 'local' &&
       x.revision === null &&
       !x.actions.length &&
       !x.task &&

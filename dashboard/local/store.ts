@@ -181,6 +181,7 @@ class ApiError extends Error {
   }
 }
 export const useControl = defineStore('local', () => {
+  const displayEpoch = ref(Math.floor(Date.now() / 1000));
   const snapshot = shallowRef<Snap>(),
     online = ref(false),
     paired = ref(false),
@@ -360,6 +361,7 @@ export const useControl = defineStore('local', () => {
     }
   }
   setInterval(() => {
+    displayEpoch.value = Math.floor(Date.now() / 1000);
     if (key && (Date.now() - verified > 5600 || Date.now() - pulse > 5500)) {
       online.value = false;
       abort?.abort();
@@ -470,6 +472,7 @@ export const useControl = defineStore('local', () => {
     }
   }
   return {
+    displayEpoch,
     snapshot,
     tech,
     found,

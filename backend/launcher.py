@@ -295,7 +295,8 @@ def main():
     os.environ.update(TEMP=str(env), TMP=str(env))
     instance = Instance(restrict(ROOT / "state") / "ML01")
     if sys.argv[1:] == ["--serve"]:
-        instance.serve()
+        from backend.ml02_exec import ML02Center
+        instance.serve(center_type=ML02Center)
         return
     if sys.argv[1:] == ["--backup"]:
         verify_installation()

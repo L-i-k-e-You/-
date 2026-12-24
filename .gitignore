@@ -1,0 +1,27 @@
+# Model downloads stay local
+/models/training-base/
+/models/merge-base/
+/models/**/*.crdownload
+/models/**/*.part
+/models/**/*.incomplete
+
+# Local ML02 generated weights and optimizer state; retain reviewable receipts/configuration.
+/models/quantized/ML02-*/*.basalt
+/models/checkpoints/ML02-*/checkpoint-*/*.safetensors
+/models/checkpoints/ML02-*/checkpoint-*/*.pt
+/models/checkpoints/ML02-*/checkpoint-*/*.pth
+/models/checkpoints/ML02-*/checkpoint-*/*.bin
+
+# Local generated training outputs; preserve files on disk.
+/reports/ML02/
+/tmp/
+/state/
+/unsloth_compiled_cache/
+/runtime/ML02-gguf-b13368/
+/models/adapters/
+/models/checkpoints/
+/models/quantized/
+*.gguf
+*.safetensors
+*.basalt
+*.ckpt

@@ -20,4 +20,4 @@ for (const rel of readdirSync(outDir, { recursive: true, withFileTypes: false })
     throw Error('demo code');
   files[rel.replaceAll('\\', '/')] = createHash('sha256').update(data).digest('hex');
 }
-writeFileSync(root + '../../config/web.json', JSON.stringify({ build: 'ML01-1.0.2', integration: 'ML02-D2.1', files }, null, 2));
+writeFileSync(root + '../../config/web.json', JSON.stringify({ build: 'ML01-1.0.2', integration: 'ML02-D3.0', files }, null, 2));

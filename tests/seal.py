@@ -13,6 +13,8 @@ if digest(launcher.read_bytes()) != "cacdc34767ab9010fff3c9589305ce1cbef1b27a1ff
 files = [
     *sorted((ROOT / "backend").glob("*.py")),
     ROOT / "workers/selfcheck/number.py",
+    ROOT / "workers/ml02_tech.py",
+    ROOT / "workers/ml02_text.py",
     ROOT / "config/requirements.txt",
     ROOT / "config/web.json",
     ROOT / "启动维多利加研究中心.cmd",

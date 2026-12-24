@@ -121,7 +121,7 @@ const gib = (bytes: number) => (bytes / 2 ** 30).toFixed(2) + ' GiB';
       </details>
     </template>
     <template v-if="[9, 11, 13].includes(id)">
-      <h3>公开来源 · 尚未取得文件</h3>
+      <h3>公开来源快照 · 不代表本机下载状态</h3>
       <p>
         Qwen {{ d.origin.checkpoint.slice(0, 12) }} 仅作参照。RadixArk 同步的
         {{ d.origin.auxiliaryOnly.slice(0, 12) }} 只关联 MTP
@@ -136,7 +136,7 @@ const gib = (bytes: number) => (bytes / 2 ** 30).toFixed(2) + ' GiB';
         <p>Qwen　{{ d.origin.mixedChanged.join('、') }}</p>
         <p>RadixArk　{{ d.origin.nvMixedChanged.join('、') }}</p>
         <p>
-          Unsloth 首片也有 MTP 更新记录。尚缺 GGUF 转换工具修订、本机实际清单及两条输入对应证据。
+          Unsloth 首片也有 MTP 更新记录。此快照未绑定本机文件；仍缺 GGUF 转换工具修订及两端首次转换的输入依据。
         </p>
       </details>
       <details v-for="s in d.sources" :key="s.repo" :open="id === 13">
